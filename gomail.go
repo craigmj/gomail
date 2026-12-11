@@ -58,6 +58,7 @@ func NewWithAuth(server string, tlsConfig *tls.Config, auth smtp.Auth, from, to 
 
 	m := multipart.NewWriter(data)
 
+	fmt.Fprintf(data, "From: <%v>\n", from)
 	fmt.Fprintf(data, "To: <%v>\n", to)
 	fmt.Fprintf(data, "Subject: %v\n", subject)
 	fmt.Fprintf(data, "MIME-Version: 1.0\n")
